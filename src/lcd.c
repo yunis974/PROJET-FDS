@@ -138,7 +138,7 @@ void LCD_WriteChar(char character)
  *
  * @param string String to write (must end with '\0')
  */
-void LCD_SendString(char *string)
+void LCD_SendString(const char *string)
 {
     while (*string)
     {
@@ -181,3 +181,18 @@ void LCD_SetCursor(uint8_t row, uint8_t col)
     
 }
 
+
+void LCD_ValueToString(uint16_t value, char *buf, uint8_t len)
+{
+    uint16_t working_val = value;
+    for (int i = len - 1; i >= 0; i--)
+    {
+        if(buf[i] == '.')
+        {
+            continue;
+        }
+        buf[i] = (working_val % 10) + '0';
+        working_val /= 10;
+
+    }
+}

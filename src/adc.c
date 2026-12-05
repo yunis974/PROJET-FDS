@@ -50,10 +50,10 @@ uint16_t ADC1_Read(void) {
  */
 void ADC_ValueToString(uint16_t value, char *buffer) {
     int working_value = value;
-    for(int i = 2; i >= 0 ; i--) {
+    for(int i = 5; i >= 3 ; i--) {
         buffer[i] = (working_value % 10) + '0';
         working_value /= 10;
     }
-    buffer[3] = 0xDF;
-    buffer[4] = '\0';
+    buffer[6] = 0xDF;
+    buffer[7] = '\0';
 }

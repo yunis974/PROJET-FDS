@@ -126,9 +126,9 @@ void I2C_Init(void)
 
     I2C1->CR1 |= I2C_CR1_SWRST;
     I2C1->CR1 &= ~I2C_CR1_SWRST;
-    I2C1->CR2 = 8;
-    I2C1->CCR = 40;
-    I2C1->TRISE = 9;
+    I2C1->CR2 = I2C_CR2_FREQ; 
+    I2C1->CCR = I2C_CCR_VALUE;
+    I2C1->TRISE = I2C_TRISE_VALUE;
     I2C1->CR1 |= I2C_CR1_PE;
 
 }
